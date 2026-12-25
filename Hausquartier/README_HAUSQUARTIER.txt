@@ -7,3 +7,5 @@ Hausquartier – NexusScript (fertiges Projekt)
 5. Windows-.exe bauen: build_exe.bat
 6. Dokumentation: ./docs/ und ./src/docs/
 7. Tests: cd src && python3 -m unittest discover -s tests
+8. Fertige Windows-.exe (vorgebaut): https://github.com/BonnyDerCoole/NexusScript/actions/workflows/build-windows-exe.yml
+   (Auf den neuesten Run klicken, Artifact "NexusScript-Windows" herunterladen, entpacken, NexusScript.exe starten.)

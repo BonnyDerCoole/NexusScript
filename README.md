@@ -50,3 +50,8 @@ python3 nexus.py hallo.nxs
 - Installieren: `Hausquartier/install.sh` (Linux) / `Hausquartier/install.bat` (Windows)
 - Windows-.exe bauen: `Hausquartier/build_exe.bat`
 - Zip: `Hausquartier.zip`
+
+## Windows-.exe herunterladen
+Die Windows-.exe wird automatisch ueber GitHub Actions gebaut:
+https://github.com/BonnyDerCoole/NexusScript/actions/workflows/build-windows-exe.yml
+Dort auf den neuesten Run klicken und die Datei `NexusScript-Windows` herunterladen.
