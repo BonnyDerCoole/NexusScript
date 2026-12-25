@@ -1,0 +1,24 @@
+Hausquartier – Inhalt
+======================
+bin/NexusScript          Fertiges Programm (Linux, eigenstaendig)
+src/                     Kompletter Quellcode (Kopie)
+  nexus.py               Hauptskript
+  nexus_core.py          Kernsprache
+  wish_flow.py           Wunsch-Fluss
+  transpiler.py          Transpiler
+  packages.py            Pakete
+  progress.py            Fortschritt
+  nexus_ki.py            KI-Baustein
+  block_editor.html      Block-Editor (offline)
+  examples/              Beispiele 01-05
+  tests/                 15 automatische Tests
+  docs/                  Dokumentation 01-07
+  vscode-extension/      VS-Code-Erweiterung
+  README.md              5-Minuten-Einstieg
+  start.bat / start.sh   Start-Skripte
+docs/07_...md            Paketierungs-Dokumentation
+install.sh               Linux-Installation
+install.bat              Windows-Installation
+build_exe.bat            Windows-.exe bauen
+NexusScript.spec         PyInstaller-Spezifikation
+README_HAUSQUARTIER.txt  Kurzanleitung
