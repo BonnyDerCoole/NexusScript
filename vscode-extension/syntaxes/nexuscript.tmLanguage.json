@@ -1,0 +1,19 @@
+{
+  "name": "NexusScript",
+  "scopeName": "source.nxs",
+  "fileTypes": ["nxs"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": { "patterns": [{ "name": "comment.line.number-sign.nxs", "match": "#.*" }] },
+    "strings": { "patterns": [{ "name": "string.quoted.double.nxs", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.nxs", "match": "\\\\." }] }] },
+    "numbers": { "patterns": [{ "name": "constant.numeric.nxs", "match": "\\b\\d+(\\.\\d+)?\\b" }] },
+    "keywords": { "patterns": [{ "name": "keyword.control.nxs", "match": "\\b(starte|st|druecke|dr|warte|w|wiederhole|wh|wenn|sonst|setze|z|nutze|nu|zeige|zg|beende|stoppe|und|oder|nicht)\\b" }] },
+    "functions": { "patterns": [{ "name": "support.function.nxs", "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\()" }] }
+  }
+}

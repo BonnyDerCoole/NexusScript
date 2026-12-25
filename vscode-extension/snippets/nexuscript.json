@@ -1,0 +1,56 @@
+{
+  "Automation": {
+    "prefix": "auto",
+    "body": [
+      "starte \"${1:editor}\"",
+      "w ${2:1}",
+      "dr ${3:enter} ${4:2} mal",
+      "zeige \"fertig\""
+    ],
+    "description": "Programm starten, warten, Tasten druecken"
+  },
+  "Repeat": {
+    "prefix": "wh",
+    "body": ["wiederhole ${1:3} {", "  ${2:dr enter 1 mal}", "}"],
+    "description": "Schleife"
+  },
+  "If": {
+    "prefix": "wenn",
+    "body": ["wenn ${1:bedingung} {", "  ${2}", "} sonst {", "  ${3}", "}"]
+  },
+  "2D Spiel": {
+    "prefix": "spiel2d",
+    "body": [
+      "nutze \"nexus2d\"",
+      "starte \"fenster\"",
+      "setze spieler_x = 0",
+      "wiederhole 100 {",
+      "  dr rechts 1 mal",
+      "  w 0.05",
+      "}"
+    ]
+  },
+  "3D Szene": {
+    "prefix": "szene3d",
+    "body": [
+      "nutze \"nexus3d\"",
+      "starte \"szene\"",
+      "setze kamera_z = 5",
+      "zeige \"3D bereit\""
+    ]
+  },
+  "Design": {
+    "prefix": "design",
+    "body": [
+      "nutze \"nexusdesign\"",
+      "zeige \"rechteck 100 50 rot\""
+    ]
+  },
+  "KI": {
+    "prefix": "ki",
+    "body": [
+      "nutze \"nexuski\"",
+      "zeige \"ki text zusammenfassen\""
+    ]
+  }
+}
