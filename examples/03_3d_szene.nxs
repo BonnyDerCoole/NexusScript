@@ -1,0 +1,10 @@
+nutze "nexus3d"
+starte "szene"
+setze kamera_z = 5
+setze objekt_x = 0
+wiederhole 10 {
+  setze objekt_x = objekt_x
+  w 0.05
+}
+zeige "3D bereit"
+beende

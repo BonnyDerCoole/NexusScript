@@ -1,0 +1,15 @@
+nutze "nexus2d"
+starte "fenster"
+setze spieler_x = 0
+setze punkte = 0
+wiederhole 20 {
+  dr rechts 1 mal
+  w 0.1
+  setze punkte = punkte
+}
+wenn punkte ist 0 {
+  zeige "keine punkte"
+} sonst {
+  zeige "punkte gesammelt"
+}
+beende

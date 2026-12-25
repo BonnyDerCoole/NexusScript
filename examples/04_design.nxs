@@ -1,0 +1,5 @@
+nutze "nexusdesign"
+zeige "rechteck 100 50 rot"
+zeige "text Hallo zentriert"
+zeige "animation fadein 0.5"
+beende

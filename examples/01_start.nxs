@@ -1,0 +1,7 @@
+# Schnellstart: Programm oeffnen, warten, Tasten druecken
+starte "editor"
+w 1
+dr enter 2 mal
+w 0.5
+dr enter 1 mal
+zeige "fertig"
