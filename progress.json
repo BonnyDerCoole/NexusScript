@@ -1,0 +1,11 @@
+{
+  "xp": 100,
+  "done": [
+    "start_script",
+    "wait_use",
+    "wish_flow",
+    "blocks",
+    "transpile"
+  ],
+  "level": "Entdecker"
+}

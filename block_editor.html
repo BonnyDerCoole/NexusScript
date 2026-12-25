@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>NexusScript Block-Editor</title>
+<style>
+body { font-family: sans-serif; margin: 16px; }
+.block { border: 1px solid #999; padding: 8px; margin: 6px 0; border-radius: 6px; background: #f5f5f5; }
+.toggle { margin: 12px 0; }
+pre { background: #eee; padding: 10px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>NexusScript Block-Editor</h1>
+<p>Lade eine .blocks.json Datei oder füge JSON ein.</p>
+<input type="file" id="file" accept=".json">
+<button id="load">Laden</button>
+<div class="toggle">
+  <button id="toText">Blocks -> Text</button>
+  <button id="toBlocks">Text -> Blocks (vereinfacht)</button>
+</div>
+<div id="blocks"></div>
+<h2>Text</h2>
+<textarea id="text" rows="12" cols="60"></textarea>
+<script>
+const blocksDiv = document.getElementById('blocks');
+const textArea = document.getElementById('text');
+let blocks = [];
+
+function renderBlocks() {
+  blocksDiv.innerHTML = '';
+  blocks.forEach((b, i) => {
+    const d = document.createElement('div');
+    d.className = 'block';
+    d.textContent = JSON.stringify(b);
+    blocksDiv.appendChild(d);
+  });
+}
+
+document.getElementById('load').addEventListener('click', () => {
+  const f = document.getElementById('file').files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { blocks = JSON.parse(e.target.result); renderBlocks(); };
+  r.readAsText(f);
+});
+
+document.getElementById('toText').addEventListener('click', () => {
+  function render(bs, indent) {
+    let out = [];
+    bs.forEach(b => {
+      const pad = '  '.repeat(indent);
+      if (b.type === 'start') out.push(pad + 'starte "' + b.target + '"');
+      else if (b.type === 'wait') out.push(pad + 'warte ' + b.seconds);
+      else if (b.type === 'press') out.push(pad + 'druecke ' + b.key + ' ' + b.count + ' mal');
+      else if (b.type === 'repeat') {
+        out.push(pad + 'wiederhole ' + b.count + ' {');
+        out = out.concat(render(b.children || [], indent+1));
+        out.push(pad + '}');
+      } else if (b.type === 'set') out.push(pad + 'setze ' + b.name + ' = ' + b.value);
+      else if (b.type === 'show') out.push(pad + 'zeige "' + b.value + '"');
+      else if (b.type === 'use') out.push(pad + 'nutze "' + b.module + '"');
+      else if (b.type === 'end') out.push(pad + 'beende');
+    });
+    return out;
+  }
+  textArea.value = render(blocks, 0).join('\n');
+});
+
+document.getElementById('toBlocks').addEventListener('click', () => {
+  const lines = textArea.value.split(/\n/);
+  function parseBlock(i, indent) {
+    const res = [];
+    while (i < lines.length) {
+      const raw = lines[i];
+      if (raw.trim() === '') { i++; continue; }
+      const curIndent = raw.length - raw.trimStart().length;
+      if (curIndent < indent) break;
+      if (curIndent > indent) { i++; continue; }
+      const t = raw.trim();
+      let m;
+      if ((m = t.match(/^starte\s+"([^"]*)"/))) { res.push({type:'start',target:m[1],children:[]}); i++; }
+      else if ((m = t.match(/^warte\s+(.+)/))) { res.push({type:'wait',seconds:parseFloat(m[1]),children:[]}); i++; }
+      else if ((m = t.match(/^druecke\s+(\w+)\s+(\d+)\s*mal/))) { res.push({type:'press',key:m[1],count:parseInt(m[2]),children:[]}); i++; }
+      else if ((m = t.match(/^wiederhole\s+(\d+)\s*\{/))) {
+        const blk = {type:'repeat',count:parseInt(m[1]),children:[]};
+        i++;
+        const sub = parseBlock(i, indent+2);
+        blk.children = sub.blocks;
+        i = sub.i;
+        if (i < lines.length && lines[i].trim() === '}') i++;
+        res.push(blk);
+      }
+      else if ((m = t.match(/^setze\s+(\w+)\s*=\s*(.+)/))) { res.push({type:'set',name:m[1],value:m[2].trim(),children:[]}); i++; }
+      else if ((m = t.match(/^zeige\s+"([^"]*)"/))) { res.push({type:'show',value:m[1],children:[]}); i++; }
+      else if ((m = t.match(/^nutze\s+"([^"]*)"/))) { res.push({type:'use',module:m[1],children:[]}); i++; }
+      else if (t === 'beende') { res.push({type:'end',children:[]}); i++; }
+      else { i++; }
+    }
+    return { blocks: res, i: i };
+  }
+  blocks = parseBlock(0, 0).blocks;
+  renderBlocks();
+});
+</script>
+</body>
+</html>
